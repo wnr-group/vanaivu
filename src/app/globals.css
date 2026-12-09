@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
+/* Mauve Rose theme */
 @theme {
-  --color-paper: #f3f1ee;
-  --color-mist: #e8e8e8;
-  --color-ink: #100c0c;
-  --color-mauve: #b8a4aa;
-  --color-lavender: #8a78a0;
-  --color-stone: #62615f;
-  --color-terracotta: #a45337;
-  --color-cocoa: #553528;
-  --color-peach: #d49167;
-  --color-line: #d9d6d2;
+  --color-paper: #f8f2ee;
+  --color-mist: #f4e1dd;
+  --color-ink: #3e1c1e;
+  --color-mauve: #d29d9c;
+  --color-lavender: #87383f;
+  --color-gold: #a87a3d;
+  --color-stone: #735b5a;
+  --color-terracotta: #a8323f;
+  --color-cocoa: #6a2a31;
+  --color-peach: #d9ab6a;
+  --color-line: #e8d5d0;
 
   --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-lato), "Lato", system-ui, sans-serif;
+  --font-logo: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-up: fade-up 0.9s var(--ease-lux) both;
@@ -36,7 +39,7 @@
 @utility eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.22em]; }
 @utility display { @apply font-serif font-normal leading-[0.95] tracking-[-0.02em]; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 px-7 h-12 text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed; }
-@utility btn-dark { @apply btn bg-ink text-paper hover:bg-cocoa; }
+@utility btn-dark { @apply btn bg-lavender text-paper hover:bg-cocoa; }
 @utility btn-light { @apply btn bg-paper text-ink hover:bg-white; }
 @utility btn-outline { @apply btn border border-ink text-ink hover:bg-ink hover:text-paper; }
 @utility btn-ghost-light { @apply btn border border-paper/70 text-paper hover:bg-paper hover:text-ink; }
@@ -51,4 +54,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Rises into place as it scrolls into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
 }

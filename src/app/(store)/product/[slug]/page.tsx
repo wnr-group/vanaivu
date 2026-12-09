@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { designForProduct } from "@/lib/stories";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
 import { getProduct, relatedProducts, completeTheLook } from "@/lib/catalog";
@@ -20,6 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  // Made-to-order designs are bought through their customiser.
+  const design = designForProduct(slug);
+  if (design) redirect(`/style-stories/${design.slug}`);
   const product = await getProduct(slug);
   if (!product) notFound();
   const pdp = toPdp(product);

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:setup": "prisma migrate deploy && tsx prisma/seed.ts",
+    "db:stories": "tsx prisma/seed-stories.ts",
     "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy"

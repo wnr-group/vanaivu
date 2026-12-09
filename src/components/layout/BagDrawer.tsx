@@ -58,10 +58,11 @@ export function BagDrawer() {
             <ul className={`flex-1 overflow-y-auto divide-y divide-line px-6 ${pending ? "opacity-60" : ""}`}>
               {cart.lines.map((l) => (
                 <li key={l.id} className="py-5 flex gap-4">
-                  <Link href={`/product/${l.slug}`} onClick={closeBag} className="relative w-24 aspect-[3/4] bg-mist shrink-0"><Image src={imgUrl(l.image, 240)} alt="" fill sizes="96px" className="object-cover" /></Link>
+                  <Link href={l.href} onClick={closeBag} className="relative w-24 aspect-[3/4] bg-mist shrink-0"><Image src={imgUrl(l.image, 240)} alt="" fill sizes="96px" className="object-cover" /></Link>
                   <div className="flex-1 min-w-0 flex flex-col">
                     <div className="flex justify-between gap-3"><p className="text-[14px] leading-snug">{l.name}</p><p className="text-[14px]">{formatINR(l.unitPrice * l.quantity)}</p></div>
                     <p className="text-[12px] text-stone mt-1">{l.color} · {l.size === "ONE" ? "One size" : l.size}</p>
+                    {l.customisation && <p className="text-[12px] text-stone mt-1 leading-snug">{l.customisation}</p>}
                     {l.outfitRef && <p className="text-[11px] text-lavender mt-1">From look: {l.outfitRef}</p>}
                     {l.issue && <p className="text-[12px] text-terracotta mt-1">{l.issue}</p>}
                     <div className="mt-auto flex items-center justify-between pt-3">

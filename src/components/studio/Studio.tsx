@@ -130,7 +130,7 @@ export function Studio({ initialSlugs, initialColor, initialSize, initialOutfitI
       </aside>
 
       {/* CENTER */}
-      <section ref={stageRef} className="relative max-lg:mb-16 bg-gradient-to-b from-[#ece8e4] via-[#e6e1dc] to-[#d9d3cd] min-h-0 overflow-hidden" aria-label="3D avatar viewer">
+      <section ref={stageRef} className="relative max-lg:mb-16 bg-gradient-to-b from-[#f6ece8] via-[#f1e3df] to-[#e6d2cd] min-h-0 overflow-hidden" aria-label="3D avatar viewer">
         {hydrated && <Stage config={s.avatar} garments={specs} view={s.view} viewNonce={s.viewNonce} onFit={onFit} onMeasure={onMeasure} pose={s.pose} framing={s.framing} lighting={s.lighting} />}
         <div className="absolute top-4 left-4 flex gap-1 bg-paper/80 backdrop-blur p-1" role="group" aria-label="Camera view">
           {(["front", "side", "back"] as View[]).map((v) => (
@@ -404,7 +404,7 @@ function CompareModal({ outfits, onClose }: { outfits: { id: string; name: strin
           const specs = prods ? o.items.map((i) => { const p = prods.find((x) => x.slug === i.slug); return p ? toSpec({ product: p, color: i.color, size: i.size }) : null; }).filter(Boolean) : [];
           return (
             <div key={o.id} className="flex flex-col border-r border-line last:border-0 min-h-0">
-              <div className="relative flex-1 bg-gradient-to-b from-[#ece8e4] to-[#d9d3cd]">{prods && <Stage config={avatar} garments={specs as never} />}</div>
+              <div className="relative flex-1 bg-gradient-to-b from-[#f6ece8] to-[#e6d2cd]">{prods && <Stage config={avatar} garments={specs as never} />}</div>
               <div className="p-4"><p className="font-serif text-xl">{o.name}</p><p className="text-[13px] text-stone">{o.items.map((i) => i.name).join(" · ")}</p><p className="mt-1">{formatINR(o.items.reduce((s, i) => s + i.price, 0))}</p></div>
             </div>
           );

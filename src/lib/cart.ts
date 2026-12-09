@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { randomBytes } from "crypto";
 import { db } from "./db";
 import { getSession } from "./auth";
+import { parseJSON } from "./format";
+import { checkSelection, describeSelection, designForProduct, extrasFor, type Selection } from "./stories";
 
 const GUEST = "vestra_cart";
 export const FREE_SHIPPING_THRESHOLD = 2499;
@@ -56,7 +58,7 @@ export async function mergeGuestCart(userId: string) {
     for (const it of guest.items) {
       await db.cartItem.upsert({
         where: { cartId_variantId: { cartId: userCart.id, variantId: it.variantId } },
-        create: { cartId: userCart.id, variantId: it.variantId, quantity: it.quantity, outfitRef: it.outfitRef },
+        create: { cartId: userCart.id, variantId: it.variantId, quantity: it.quantity, outfitRef: it.outfitRef, customisation: it.customisation },
         update: { quantity: { increment: it.quantity } },
       });
     }
@@ -67,18 +69,29 @@ export async function mergeGuestCart(userId: string) {
 
 export const available = (inv?: { quantity: number; reserved: number } | null) => Math.max(0, (inv?.quantity ?? 0) - (inv?.reserved ?? 0));
 
-export async function addToCart(variantId: string, quantity = 1, outfitRef?: string) {
+export async function addToCart(variantId: string, quantity = 1, outfitRef?: string, choices?: Selection) {
   const variant = await db.productVariant.findUnique({ where: { id: variantId }, include: { inventory: true, product: true } });
   if (!variant || !variant.product.published) return { ok: false as const, error: "This item is no longer available." };
+  const design = designForProduct(variant.product.slug);
+  let customisation: string | null = null;
+  if (design) {
+    if (!choices) return { ok: false as const, error: `Open ${variant.product.name} in Style Stories to choose your options.` };
+    const checked = checkSelection(design, variant.size, choices);
+    if (!checked.ok) return checked;
+    customisation = JSON.stringify(checked.selection);
+  }
   const cart = (await currentCart(true))!;
   const existing = cart.items.find((i) => i.variantId === variantId);
+  // One line per design and size: never overwrite earlier choices without the customer knowing.
+  if (existing && existing.customisation !== customisation)
+    return { ok: false as const, error: `${variant.product.name} in size ${variant.size} is already in your bag with different choices. Remove it from your bag first.` };
   const want = Math.min(MAX_QTY, (existing?.quantity ?? 0) + quantity);
   const stock = available(variant.inventory);
   if (stock <= 0) return { ok: false as const, error: `${variant.product.name} in ${variant.color} / ${variant.size} is out of stock.` };
   if (want > stock) return { ok: false as const, error: `Only ${stock} left in ${variant.size}.` };
   await db.cartItem.upsert({
     where: { cartId_variantId: { cartId: cart.id, variantId } },
-    create: { cartId: cart.id, variantId, quantity: want, outfitRef },
+    create: { cartId: cart.id, variantId, quantity: want, outfitRef, customisation },
     update: { quantity: want, ...(outfitRef ? { outfitRef } : {}) },
   });
   return { ok: true as const };
@@ -104,6 +117,7 @@ export async function changeItemVariant(itemId: string, color: string, size: str
   const cart = await currentCart();
   const item = cart?.items.find((i) => i.id === itemId);
   if (!cart || !item) return { ok: false as const, error: "Item not found." };
+  if (item.customisation) return { ok: false as const, error: "To change a customised outfit, remove it and design it again." };
   const target = item.variant.product.variants.find((v) => v.color === color && v.size === size);
   if (!target) return { ok: false as const, error: "That combination doesn't exist." };
   if (target.id === item.variantId) return { ok: true as const };
@@ -134,6 +148,8 @@ export type CartLine = {
   id: string; variantId: string; productId: string; slug: string; name: string; image: string;
   color: string; colorHex: string; size: string; unitPrice: number; compareAt: number | null; quantity: number;
   available: number; outfitRef: string | null; issue: string | null;
+  customisation: string | null; // readable choices for made-to-order designs
+  href: string;
   options: { colors: { name: string; hex: string }[]; sizes: { size: string; available: number }[] };
 };
 
@@ -143,13 +159,18 @@ export async function summarize(cart: CartFull | null, method: ShippingMethod = 
     const p = v.product;
     const img = p.images.find((im) => im.color === v.color) ?? p.images[0];
     const avail = available(v.inventory);
+    const design = designForProduct(p.slug);
+    const selection = design ? parseJSON<Selection | null>(i.customisation, null) : null;
+    const unitPrice = p.price + v.priceDelta + (design && selection ? extrasFor(design, selection) : 0);
     const colors = [...new Map(p.variants.map((x) => [x.color, { name: x.color, hex: x.colorHex }])).values()];
     return {
       id: i.id, variantId: v.id, productId: p.id, slug: p.slug, name: p.name, image: img?.url ?? "",
-      color: v.color, colorHex: v.colorHex, size: v.size, unitPrice: p.price + v.priceDelta,
+      color: v.color, colorHex: v.colorHex, size: v.size, unitPrice,
+      customisation: selection ? describeSelection(selection) : null,
+      href: design ? `/style-stories/${design.slug}` : `/product/${p.slug}`,
       compareAt: p.compareAtPrice ? p.compareAtPrice + v.priceDelta : null, quantity: i.quantity, available: avail,
       outfitRef: i.outfitRef,
-      issue: !p.published ? "No longer available" : avail <= 0 ? "Out of stock" : i.quantity > avail ? `Only ${avail} left` : null,
+      issue: !p.published ? "No longer available" : design && !selection ? "Choose your options again" : avail <= 0 ? "Out of stock" : i.quantity > avail ? `Only ${avail} left` : null,
       options: {
         colors,
         sizes: p.variants.filter((x) => x.color === v.color).map((x) => ({ size: x.size, available: available(x.inventory) })),

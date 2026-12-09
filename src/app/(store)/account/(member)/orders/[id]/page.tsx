@@ -32,7 +32,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         {o.items.map((it) => (
           <li key={it.id} className="py-5 flex gap-4 text-[14px]">
             <Link href={`/product/${it.variant.product.slug}`} className="relative w-20 aspect-[3/4] bg-mist shrink-0"><Image src={imgUrl(it.image, 200)} alt="" fill sizes="80px" className="object-cover" /></Link>
-            <div className="flex-1"><p>{it.productName}</p><p className="text-stone text-[13px] mt-1">{it.color} · {it.size} · Qty {it.quantity}</p></div>
+            <div className="flex-1"><p>{it.productName}</p><p className="text-stone text-[13px] mt-1">{it.color} · {it.size} · Qty {it.quantity}</p>{it.customisation && <p className="text-stone text-[13px] mt-1 leading-relaxed">{it.customisation}</p>}</div>
             <p>{formatINR(it.unitPrice * it.quantity)}</p>
           </li>
         ))}

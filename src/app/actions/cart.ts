@@ -2,11 +2,17 @@
 import { revalidatePath } from "next/cache";
 import { addToCart, changeItemVariant, currentCart, setItemQuantity, evaluateCoupon, summarize } from "@/lib/cart";
 import { db } from "@/lib/db";
+import type { Selection } from "@/lib/stories";
 
 const done = <T,>(r: T) => { revalidatePath("/", "layout"); return r; };
 
 export async function addToBagAction(variantId: string, quantity = 1) {
   return done(await addToCart(variantId, quantity));
+}
+
+/** Adds a customised Style Stories design. The choices and price are checked on the server. */
+export async function addDesignToBagAction(variantId: string, selection: Selection) {
+  return done(await addToCart(variantId, 1, undefined, selection));
 }
 
 /** Adds several variants (a complete outfit). Stops at the first failure and reports it. */

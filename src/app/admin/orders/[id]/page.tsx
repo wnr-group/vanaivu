@@ -20,7 +20,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
       <div><Link href="/admin/orders" className="text-[12px] text-stone">← Orders</Link><h1 className="font-serif text-4xl mt-1">{o.number}</h1><p className="text-stone text-[13px]">{o.createdAt.toLocaleString("en-IN")} · {o.status}</p></div>
       <div className="grid lg:grid-cols-[2fr_1fr] gap-4">
         <Card title="Items">
-          <ul className="divide-y divide-line text-[13px]">{o.items.map((i) => <li key={i.id} className="py-2 flex justify-between gap-3"><span>{i.productName} · {i.color} / {i.size} × {i.quantity}</span><span>{formatINR(i.unitPrice * i.quantity)}</span></li>)}</ul>
+          <ul className="divide-y divide-line text-[13px]">{o.items.map((i) => <li key={i.id} className="py-2 flex justify-between gap-3"><span>{i.productName} · {i.color} / {i.size} × {i.quantity}{i.customisation && <span className="block text-stone">{i.customisation}</span>}</span><span>{formatINR(i.unitPrice * i.quantity)}</span></li>)}</ul>
           <dl className="mt-4 text-[13px] space-y-1"><div className="flex justify-between"><dt>Subtotal</dt><dd>{formatINR(o.subtotal)}</dd></div>{o.discount > 0 && <div className="flex justify-between"><dt>Discount ({o.couponCode})</dt><dd>−{formatINR(o.discount)}</dd></div>}<div className="flex justify-between"><dt>Shipping ({o.shippingMethod})</dt><dd>{formatINR(o.shippingFee)}</dd></div><div className="flex justify-between font-medium"><dt>Total</dt><dd>{formatINR(o.total)}</dd></div></dl>
         </Card>
         <Card title="Customer">

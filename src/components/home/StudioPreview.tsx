@@ -32,7 +32,7 @@ export function StudioPreview() {
             <Link href="/studio/photo" className="btn-ghost-light">Try on with a photo</Link>
           </div>
         </div>
-        <div className="relative aspect-[4/5] lg:aspect-[5/6] bg-gradient-to-b from-[#1d1718] to-[#100c0c]">
+        <div className="relative aspect-[4/5] lg:aspect-[5/6] bg-gradient-to-b from-[#562a2c] to-[#3e1c1e]">
           <StudioPreviewCanvas />
           <p className="absolute bottom-4 left-4 right-4 text-center text-[11px] tracking-[0.16em] uppercase text-paper/45">Live 3D preview · drag to rotate</p>
         </div>

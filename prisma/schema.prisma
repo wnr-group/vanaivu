@@ -385,6 +385,7 @@ model CartItem {
   variant   ProductVariant @relation(fields: [variantId], references: [id])
   quantity  Int
   outfitRef String?        // name of the outfit this item was added from
+  customisation String?    // JSON Selection for made-to-order Style Stories designs
   createdAt DateTime       @default(now())
 
   @@unique([cartId, variantId])
@@ -436,6 +437,7 @@ model OrderItem {
   size        String
   unitPrice   Int
   quantity    Int
+  customisation String?      // readable snapshot of the customer's choices
 }
 
 model Payment {

@@ -62,7 +62,7 @@ export async function placeOrderAction(input: CheckoutInput): Promise<PlaceOrder
           couponCode: summary.couponCode, shippingMethod, shippingAddress: JSON.stringify(address),
           items: {
             create: summary.lines.map((l) => ({
-              variantId: l.variantId, productName: l.name, image: l.image, color: l.color, size: l.size, unitPrice: l.unitPrice, quantity: l.quantity,
+              variantId: l.variantId, productName: l.name, image: l.image, color: l.color, size: l.size, unitPrice: l.unitPrice, quantity: l.quantity, customisation: l.customisation,
             })),
           },
           shipment: {

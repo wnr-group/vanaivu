@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: { default: "Admin", template: "%s | V
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const s = await requireAdmin();
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[230px_1fr] bg-[#f7f6f4]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[230px_1fr] bg-[#fbf7f4]">
       <aside className="bg-ink text-paper lg:min-h-dvh p-5 lg:p-6 flex lg:flex-col gap-6 lg:sticky lg:top-0 lg:h-dvh overflow-x-auto">
         <Link href="/admin" className="shrink-0"><Logo className="text-lg" /><span className="block text-[10px] tracking-[0.2em] text-paper/50 mt-2">ADMIN</span></Link>
         <AdminNav />

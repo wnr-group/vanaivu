@@ -39,11 +39,11 @@ export function CartView({ initial }: { initial: CartSummary }) {
       <ul className="border-t border-ink divide-y divide-line">
         {cart.lines.map((l) => (
           <li key={l.id} className="py-7 grid grid-cols-[110px_1fr] sm:grid-cols-[140px_1fr] gap-5">
-            <Link href={`/product/${l.slug}?color=${encodeURIComponent(l.color)}`} className="relative aspect-[3/4] bg-mist"><Image src={imgUrl(l.image, 300)} alt={l.name} fill sizes="140px" className="object-cover" /></Link>
+            <Link href={l.customisation ? l.href : `${l.href}?color=${encodeURIComponent(l.color)}`} className="relative aspect-[3/4] bg-mist"><Image src={imgUrl(l.image, 300)} alt={l.name} fill sizes="140px" className="object-cover" /></Link>
             <div className="flex flex-col">
               <div className="flex justify-between gap-4">
                 <div>
-                  <Link href={`/product/${l.slug}`} className="font-serif text-xl hover:underline underline-offset-4">{l.name}</Link>
+                  <Link href={l.href} className="font-serif text-xl hover:underline underline-offset-4">{l.name}</Link>
                   {l.outfitRef && <p className="text-[11px] text-lavender mt-1 uppercase tracking-[0.12em]">From look: {l.outfitRef}</p>}
                 </div>
                 <div className="text-right">
@@ -52,6 +52,9 @@ export function CartView({ initial }: { initial: CartSummary }) {
                   {l.quantity > 1 && <p className="text-[12px] text-stone">{formatINR(l.unitPrice)} each</p>}
                 </div>
               </div>
+              {l.customisation ? (
+                <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-stone">Size: {l.size} · {l.customisation}</p>
+              ) : (
               <div className="flex flex-wrap gap-3 mt-4 text-[13px]">
                 {l.options.colors.length > 1 ? (
                   <label className="flex items-center gap-2"><span className="text-stone">Colour</span>
@@ -68,6 +71,7 @@ export function CartView({ initial }: { initial: CartSummary }) {
                   </label>
                 )}
               </div>
+              )}
               {l.issue ? <p className="text-[13px] text-terracotta mt-3">{l.issue}. Please adjust the quantity or choose another size.</p>
                 : l.available <= 3 ? <p className="text-[12px] text-terracotta mt-3">Only {l.available} left</p> : null}
               <div className="mt-auto pt-5 flex items-center justify-between">

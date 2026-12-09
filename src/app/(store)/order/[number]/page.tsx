@@ -40,7 +40,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
             {order.items.map((it) => (
               <li key={it.id} className="py-5 flex gap-4">
                 <Link href={`/product/${it.variant.product.slug}`} className="relative w-20 aspect-[3/4] bg-mist shrink-0"><Image src={imgUrl(it.image, 200)} alt="" fill sizes="80px" className="object-cover" /></Link>
-                <div className="flex-1 text-[14px]"><p>{it.productName}</p><p className="text-stone text-[13px] mt-1">{it.color} · {it.size} · Qty {it.quantity}</p></div>
+                <div className="flex-1 text-[14px]"><p>{it.productName}</p><p className="text-stone text-[13px] mt-1">{it.color} · {it.size} · Qty {it.quantity}</p>{it.customisation && <p className="text-stone text-[13px] mt-1 leading-relaxed">{it.customisation}</p>}</div>
                 <p className="text-[14px]">{formatINR(it.unitPrice * it.quantity)}</p>
               </li>
             ))}

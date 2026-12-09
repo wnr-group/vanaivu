@@ -55,7 +55,7 @@ export function CheckoutForm({ summaries, user, addresses, paymentMode }: {
     if (!window.Razorpay) return;
     const rz = new window.Razorpay({
       key: p.key, amount: p.amount * 100, currency: "INR", name: "VANAIVU", image: `${window.location.origin}/brand/vanaivu-logo.png`, description: `Order ${r.orderNumber}`, order_id: p.providerOrderId,
-      prefill: { name: p.name, email: p.email, contact: p.phone }, theme: { color: "#100C0C" },
+      prefill: { name: p.name, email: p.email, contact: p.phone }, theme: { color: "#87383F" },
       handler: async (resp: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
         const v = await verifyPaymentAction({ orderNumber: r.orderNumber, providerOrderId: resp.razorpay_order_id, providerPaymentId: resp.razorpay_payment_id, signature: resp.razorpay_signature });
         if (v.ok) router.push(`/order/${r.orderNumber}?placed=1`); else setError(v.error ?? "Payment could not be verified.");
@@ -152,7 +152,7 @@ export function CheckoutForm({ summaries, user, addresses, paymentMode }: {
           {s.lines.map((l) => (
             <li key={l.id} className="flex gap-3 text-[13px]">
               <div className="relative w-14 aspect-[3/4] bg-mist shrink-0"><Image src={imgUrl(l.image, 120)} alt="" fill sizes="56px" className="object-cover" /><span className="absolute -top-1.5 -right-1.5 bg-ink text-paper w-5 h-5 rounded-full text-[10px] flex items-center justify-center">{l.quantity}</span></div>
-              <div className="flex-1"><p>{l.name}</p><p className="text-stone">{l.color} · {l.size}</p></div>
+              <div className="flex-1"><p>{l.name}</p><p className="text-stone">{l.color} · {l.size}</p>{l.customisation && <p className="text-stone text-[12px] leading-snug">{l.customisation}</p>}</div>
               <p>{formatINR(l.unitPrice * l.quantity)}</p>
             </li>
           ))}

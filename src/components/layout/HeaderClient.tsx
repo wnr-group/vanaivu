@@ -11,6 +11,7 @@ const NAV = [
   { label: "Style Stories", href: "/style-stories" },
   { label: "Silhouettes", href: "/silhouettes" },
   { label: "Fabric Intelligence", href: "/fabric-intelligence" },
+  { label: "About Us", href: "/about" },
 ];
 
 type Props = { bagCount: number; user: { name: string; role: string } | null };
@@ -102,7 +103,7 @@ function NavLinks({ isActive }: { isActive: (href: string) => boolean }) {
 
   return (
     <nav aria-label="Main" className="hidden lg:block">
-      <ul ref={list} onMouseLeave={() => setHovered(null)} className="relative flex items-center gap-1 xl:gap-3">
+      <ul ref={list} onMouseLeave={() => setHovered(null)} className="relative flex items-center gap-1 2xl:gap-3">
         {/* The underline: a fading gold line with a small diamond at its centre. */}
         <li ref={highlight} aria-hidden className="pointer-events-none absolute bottom-0 left-0 h-2 opacity-0 transition-all duration-500 ease-[var(--ease-lux)]">
           <span className="absolute inset-x-3 top-1/2 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
@@ -111,7 +112,7 @@ function NavLinks({ isActive }: { isActive: (href: string) => boolean }) {
         {NAV.map((it, i) => (
           <li key={it.href}>
             <Link href={it.href} aria-current={isActive(it.href) ? "page" : undefined} onMouseEnter={() => setHovered(i)} onFocus={() => setHovered(i)} onBlur={() => setHovered(null)}
-              className={`block whitespace-nowrap px-3 pb-3.5 pt-2 text-[13px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 xl:px-4 xl:text-[15px] ${i === lit ? "text-lavender" : "text-ink"}`}>
+              className={`block whitespace-nowrap px-2 pb-3.5 pt-2 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors duration-300 2xl:px-4 2xl:text-[15px] 2xl:tracking-[0.14em] ${i === lit ? "text-lavender" : "text-ink"}`}>
               {it.label}
             </Link>
           </li>

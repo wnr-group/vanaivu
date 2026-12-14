@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { imgUrl } from "@/lib/format";
 import { HeroBanners } from "@/components/home/HeroBanners";
 import { ProcessJourney } from "@/components/home/ProcessJourney";
+import { FOUNDERS } from "@/lib/founders";
 
 const PROMISES = [
   { icon: HeartHandshake, title: "Made especially for you", body: "Every outfit is custom made just for you." },
@@ -24,25 +25,10 @@ const PHOTOS = {
   ivory: "chikankari-anarkali",
 };
 
-// From the owner's desk: one card per business idea, left and right.
-// Stand-in wording (from the Brand Guidelines) and stock pictures. Replace them when the client sends the final ones.
 // The left card is light with its picture below the text; the right card is dark with its picture above.
-const OWNER_DESK = [
-  {
-    title: "Fashion made personal",
-    body: "Every woman has her own sense of style, comfort and creativity. VANAIVU gives her the freedom to take part in designing what she wears, and brings that vision to life through thoughtful craftsmanship and tailoring.",
-    image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e",
-    card: "bg-mist text-ink",
-    picture: "order-last",
-  },
-  {
-    title: "Between ready-made and designer",
-    body: "VANAIVU bridges the gap between ready-made fashion and personalised clothing, with fit, fabric selection and your own part in the design process at the heart of every outfit.",
-    // A stock portrait, distinct from the clothing rail on the left.
-    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae",
-    card: "bg-ink text-paper",
-    picture: "order-first",
-  },
+const OWNER_CARDS = [
+  { card: "bg-mist text-ink", tagline: "text-lavender", picture: "order-last", image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e" },
+  { card: "bg-ink text-paper", tagline: "text-peach", picture: "order-first", image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae" },
 ];
 
 export default async function Home() {
@@ -111,18 +97,23 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* From the owner's desk */}
+      {/* From the founder's desk */}
       <section className="container-x pt-24 lg:pt-32" aria-labelledby="owner-h">
-        <h2 id="owner-h" className="text-center font-serif text-4xl lg:text-6xl">From the owner&apos;s <em className="italic text-lavender">desk</em></h2>
+        <h2 id="owner-h" className="text-center font-serif text-4xl lg:text-6xl">From the founder&apos;s <em className="italic text-lavender">desk</em></h2>
         <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-10">
-          {OWNER_DESK.map((panel) => (
-            <article key={panel.title} className={`flex flex-col overflow-hidden rounded-[32px] ${panel.card}`}>
+          {FOUNDERS.map((f, i) => (
+            <article key={f.id} className={`flex flex-col overflow-hidden rounded-[32px] ${OWNER_CARDS[i].card}`}>
               <div className="flex-1 p-8 sm:p-12">
-                <h3 className="font-serif text-3xl lg:text-4xl">{panel.title}</h3>
-                <p className="mt-5 font-logo text-[22px] leading-[1.6] opacity-90">{panel.body}</p>
+                <p className="eyebrow text-gold">{f.name}</p>
+                <h3 className="mt-4 font-serif text-3xl lg:text-4xl">{f.title}</h3>
+                <p className="mt-5 max-w-xl font-logo text-[22px] leading-[1.6] opacity-90">{f.message}</p>
+                <p className={`mt-8 border-t border-gold/40 pt-6 font-logo text-[28px] font-semibold italic leading-snug lg:text-[32px] ${OWNER_CARDS[i].tagline}`}>“{f.tagline}”</p>
+                <Link href={`/about#${f.id}`} className="mt-6 inline-flex items-center gap-2 text-[14px] underline underline-offset-[5px]">
+                  Read {f.name}&apos;s story <ArrowRight size={16} strokeWidth={1.5} />
+                </Link>
               </div>
-              <div className={`relative h-[380px] ${panel.picture}`}>
-                <Image src={imgUrl(panel.image, 1200)} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[center_25%]" />
+              <div className={`relative h-[380px] ${OWNER_CARDS[i].picture}`}>
+                <Image src={imgUrl(OWNER_CARDS[i].image, 1200)} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[center_25%]" />
               </div>
             </article>
           ))}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 
-const QUICK_LINKS = [["Product", "/silhouettes"], ["Fabrics", "/fabric-intelligence"], ["Style Stories", "/style-stories"]];
+const QUICK_LINKS = [["Product", "/silhouettes"], ["Fabrics", "/fabric-intelligence"], ["Style Stories", "/style-stories"], ["About Us", "/about"]];
 const SOCIAL = [["Instagram", "https://instagram.com"], ["Facebook", "https://facebook.com"]];
 const POLICIES = [["Shipping & returns", "/help/shipping-returns"], ["Privacy policy", "/help/privacy"], ["Terms", "/help/terms"]];
 
